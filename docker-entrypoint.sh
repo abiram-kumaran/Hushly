@@ -10,4 +10,4 @@ echo "🌱 Seeding database (idempotent)..."
 node prisma/seed.js 2>&1 || npx ts-node --skip-project prisma/seed.ts 2>&1 || true
 
 echo "🚀 Starting Hushly..."
-exec node server.js
+exec node .next/standalone/server.js

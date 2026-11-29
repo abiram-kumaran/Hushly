@@ -1,0 +1,45 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+.next
+out
+dist
+build
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Documentation & tests (keep tests for reference, but don't need docs in image)
+docs
+tests
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.circleci
+
+# Misc
+README.md
+LICENSE
+AUDIT_REPORT.md
+QA_SUMMARY.md
+DECISIONS.md
