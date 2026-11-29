@@ -62,15 +62,15 @@ Value: 3000
 
 These are only needed if you have API keys. Leave them out for the demo (fallback works without them).
 
-### SARVAM_API_KEY
+### WISPR_FLOW_API_KEY
 
-**What it is:** API key for Sarvam (Indian speech-to-text provider)  
-**Get it from:** https://www.sarvam.ai/developer  
+**What it is:** API key for Wispr Flow (speech-to-text and text-to-speech provider)  
+**Get it from:** https://www.wispr.flow/api  
 **If you have it:**
 
 ```
-Key:   SARVAM_API_KEY
-Value: sk-xxxxxx...
+Key:   WISPR_FLOW_API_KEY
+Value: xxxxx...
 ```
 
 **If you don't have it:** Skip this. Browser Web Speech works fine without it.
@@ -108,7 +108,7 @@ PORT = 3000
 DATABASE_URL = postgresql://hushly_user:[PASSWORD]@db.render.com:5432/hushly
 NODE_ENV = production
 PORT = 3000
-SARVAM_API_KEY = sk-xxxxxx...
+WISPR_FLOW_API_KEY = xxxxx...
 ANTHROPIC_API_KEY = sk-ant-xxxxx...
 ```
 
@@ -151,10 +151,10 @@ ANTHROPIC_API_KEY = sk-ant-xxxxx...
 
 If you have Sarvam or Claude keys:
 
-**For Sarvam:**
+**For Wispr Flow:**
 1. Click **Add Environment Variable**
-2. Key: `SARVAM_API_KEY`
-3. Value: `sk-...` (paste your full key)
+2. Key: `WISPR_FLOW_API_KEY`
+3. Value: Your Wispr Flow API key (get from https://www.wispr.flow/api)
 4. Click **Save**
 
 **For Claude:**
