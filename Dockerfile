@@ -3,8 +3,8 @@ FROM node:22-alpine AS base
 # Install dependencies only when needed
 FROM base AS deps
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --legacy-peer-deps
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --legacy-peer-deps --audit=false
 
 # Build the Next.js app
 FROM base AS builder

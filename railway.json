@@ -1,0 +1,11 @@
+{
+  "build": {
+    "builder": "dockerfile",
+    "config": {}
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "startCommand": "",
+    "restartPolicyMaxRetries": 10
+  }
+}
