@@ -30,11 +30,26 @@ A voice-first credit and promise tracker for small shopkeepers in India. Speak o
 
 ## 4-Step Submission (30 minutes total)
 
-### 1️⃣ Deploy to Railway (3–4 min)
+### 1️⃣ Deploy to Railway OR Render (3–5 min)
+
+**Choose one:**
+
+**Railway** (simpler, slightly cheaper)
 - Go to https://railway.app → Sign up with GitHub
 - New Project → Deploy from GitHub → Select `abiram-kumaran/Hushly`
 - Wait for green checkmark
 - Copy live URL: `https://hushly-[random].railway.app`
+
+**OR Render** (more reliable, clearer logs)
+- Go to https://render.com/dashboard → Sign up with GitHub
+- New → Web Service
+- Connect repo `abiram-kumaran/Hushly`, select main branch
+- Fill form: Name=`hushly`, Plan=`Free`, Region=`Oregon`
+- Create PostgreSQL (Starter, $7/month with $10 credit)
+- Wait 5 min for build
+- Copy live URL: `https://hushly-[xxxxx].onrender.com`
+
+See **docs/RENDER_DEPLOYMENT.md** for step-by-step Render guide.
 
 ### 2️⃣ Record Demo Video (5–10 min)
 - Mac: **Cmd + Shift + 5** | Windows: **Win + G**
