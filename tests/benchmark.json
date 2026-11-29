@@ -1,0 +1,125 @@
+{
+  "fixedNow": "2026-11-29T01:45:00+05:30",
+  "cases": [
+    {
+      "id": "ta-en-1",
+      "transcript": "Ramesh anna 450 baaki, Saturday tharuvaru",
+      "language": "ta-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "OWED_TO_ME",
+        "person_name": "Ramesh",
+        "amount_inr": 450,
+        "due_date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hi-en-1",
+      "transcript": "Sunita ji ka 1200 rupaye baaki hai, parso dene ko bola hai",
+      "language": "hi-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "OWED_TO_ME",
+        "person_name": "Sunita",
+        "amount_inr": 1200,
+        "due_date": "2026-12-01"
+      }
+    },
+    {
+      "id": "en-1",
+      "transcript": "I owe the milk supplier 3500 rupees, I will pay on Monday",
+      "language": "en-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "I_OWE",
+        "person_name": null,
+        "amount_inr": 3500,
+        "due_date": "2026-11-30"
+      }
+    },
+    {
+      "id": "ta-en-2",
+      "transcript": "Lakshmi akka 600... no no, 650 rupees, naalaiku kodukkanum",
+      "language": "ta-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "I_OWE",
+        "person_name": "Lakshmi",
+        "amount_inr": 650,
+        "due_date": "2026-11-30"
+      }
+    },
+    {
+      "id": "mem-1",
+      "transcript": "Remind me the book Priya recommended is Atomic Habits",
+      "language": "en-IN",
+      "expected": {
+        "type": "TASK",
+        "direction": null,
+        "person_name": null,
+        "amount_inr": null,
+        "due_date": null
+      }
+    },
+    {
+      "id": "hi-en-2",
+      "transcript": "Ramesh ne 800 dena hai next Monday",
+      "language": "hi-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "OWED_TO_ME",
+        "person_name": "Ramesh",
+        "amount_inr": 800,
+        "due_date": "2026-12-07"
+      }
+    },
+    {
+      "id": "ta-en-3",
+      "transcript": "Lakshmi akka sanikizhamai nooru kodukkanum",
+      "language": "ta-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "I_OWE",
+        "person_name": "Lakshmi",
+        "amount_inr": 100,
+        "due_date": "2026-12-05"
+      }
+    },
+    {
+      "id": "hi-en-3",
+      "transcript": "wholesale supplier ko paanch hazaar dena hai month end tak",
+      "language": "hi-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "I_OWE",
+        "person_name": null,
+        "amount_inr": 5000,
+        "due_date": "2026-11-30"
+      }
+    },
+    {
+      "id": "en-2",
+      "transcript": "Raja owes me twelve hundred rupees, due in 3 days",
+      "language": "en-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "OWED_TO_ME",
+        "person_name": "Raja",
+        "amount_inr": 1200,
+        "due_date": "2026-12-02"
+      }
+    },
+    {
+      "id": "noisy-1",
+      "transcript": "um... Priya... no Priya bhai... eight hundred... pay me... friday",
+      "language": "en-IN",
+      "expected": {
+        "type": "FOLLOWUP",
+        "direction": "OWED_TO_ME",
+        "person_name": "Priya",
+        "amount_inr": 800,
+        "due_date": "2026-12-04"
+      }
+    }
+  ]
+}

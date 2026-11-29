@@ -1,0 +1,1 @@
+/Users/abiram.kumaran/Downloads/Hushly/node_modules/@embedded-postgres/darwin-arm64/native/bin/postgres "-D" "./.local-pgdata" "-p" "5433"

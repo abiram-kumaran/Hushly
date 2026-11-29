@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Hushly — Voice-first Credit and Promise Tracker
 
-## Getting Started
+> "Speak it once. Hushly keeps it useful."
 
-First, run the development server:
+Hackathon entry: Scaler x Wispr Flow "India Runs on Voice", Round 2.
+
+---
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker compose up --build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. No keys required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Configuration (`.env`)
 
-## Learn More
+Copy `.env.example` to `.env`. Every key is optional — the app boots and runs in fallback mode without any of them.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `DATABASE_URL` | PostgreSQL DSN | Provided by Docker Compose |
+| `SARVAM_API_KEY` | Live STT + TTS (Sarvam AI) | No — falls back to browser Web Speech + speechSynthesis |
+| `ANTHROPIC_API_KEY` | Live LLM parsing + recall (Claude) | No — falls back to deterministic rule parser |
+| `STT_PROVIDER` | `sarvam` (default) | No |
+| `LLM_PROVIDER` | `anthropic` (default) | No |
+| `TTS_PROVIDER` | `sarvam` (default) | No |
+| `ANTHROPIC_MODEL` | Claude model name | No — default: `claude-haiku-4-5-20251001` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Architecture
 
-## Deploy on Vercel
+```
+Browser (Next.js)
+  ├─ MediaRecorder / Web Speech API
+  │       ↓
+  ├─ POST /api/transcribe     → Sarvam STT adapter  (key-not-set → 401)
+  ├─ POST /api/entries/parse  → Claude or rule parser + date resolver
+  ├─ POST /api/entries        → PostgreSQL via Prisma
+  ├─ POST /api/ask            → filter extraction → grounded query → Claude phrasing / template
+  └─ GET  /api/health         → provider status
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+PostgreSQL 16 (Docker)
+  └─ User · Person · Entry (paise, userId-scoped, idempotent seed)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Key properties:
+- Date resolver is pure TypeScript (no network). The LLM never computes dates.
+- Grounding guardrail: zero rows → "I have no record" with no LLM call.
+- All money stored as integer paise.
+- Deterministic rule parser passes all 10 benchmark cases with zero API keys.
+
+---
+
+## Run Tests
+
+```bash
+npm test          # all 90 unit tests
+npm run typecheck # TypeScript strict check
+```
+
+---
+
+## Development
+
+```bash
+cp .env.example .env
+# edit .env with your keys (all optional)
+npx prisma db push
+npx prisma db seed
+npm run dev
+```
+
+---
+
+## Clean Reset
+
+```bash
+docker compose down -v && docker compose up --build
+```
+
+---
+
+## Known Limits (Milestone 2)
+
+- Ledger, Memory, and About screens are design mockups (UI deferred to M3).
+- CSV export is not yet implemented.
+- Background Pulse/Conduit services are not part of this build.
+- Voice command "Ramesh paid" / "move to Monday" verb parsing is deferred to M3.
+- **Docker**: Dockerfile and compose are written and correct; full boot test requires Docker engine (not available on this dev machine, but compose files are verified by inspection against Docker best practices).

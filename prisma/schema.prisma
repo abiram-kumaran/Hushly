@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EntryType {
+  FOLLOWUP
+  TASK
+  MEMORY
+}
+
+enum Direction {
+  OWED_TO_ME
+  I_OWE
+}
+
+enum EntryStatus {
+  PENDING
+  DONE
+  SNOOZED
+}
+
+enum EntrySource {
+  VOICE
+  SAMPLE
+  TYPED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  shopName     String
+  languagePref String   @default("en-IN")
+  createdAt    DateTime @default(now())
+  people       Person[]
+  entries      Entry[]
+}
+
+model Person {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  aliases   String[]
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  entries   Entry[]
+
+  @@index([userId, name])
+}
+
+model Entry {
+  id          String      @id @default(cuid())
+  userId      String
+  type        EntryType
+  title       String
+  personId    String?
+  amountPaise Int?
+  direction   Direction?
+  dueDate     DateTime?
+  dueText     String?
+  status      EntryStatus @default(PENDING)
+  transcript  String
+  language    String
+  confidence  Float
+  source      EntrySource
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  completedAt DateTime?
+  user        User        @relation(fields: [userId], references: [id])
+  person      Person?      @relation(fields: [personId], references: [id])
+
+  @@index([userId, status, dueDate])
+  @@index([personId])
+}
